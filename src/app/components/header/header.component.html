@@ -1,0 +1,66 @@
+<aside class="sidebar">
+  <a class="sidebar-brand" routerLink="/">
+    <span class="brand-logo">
+      <i class="bi bi-layers" aria-hidden="true"></i>
+    </span>
+
+    <div>
+      <span class="brand-name">CustomerHub</span>
+      <span class="brand-subtitle">Management System</span>
+    </div>
+  </a>
+
+  <nav class="sidebar-nav" *ngIf="user$ | async">
+    <span class="menu-label">WORKSPACE</span>
+
+    <a
+      class="sidebar-link"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+      Dashboard
+    </a>
+
+    <a
+      class="sidebar-link"
+      routerLink="/customer-list"
+      routerLinkActive="active"
+    >
+      <i class="bi bi-people" aria-hidden="true"></i>
+      Customers
+    </a>
+
+    <a
+      class="sidebar-link"
+      routerLink="/customer-form"
+      routerLinkActive="active"
+    >
+      <i class="bi bi-person-plus" aria-hidden="true"></i>
+      New Customer
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a
+      *ngIf="!(user$ | async)"
+      class="sidebar-link"
+      routerLink="/login"
+      routerLinkActive="active"
+    >
+      <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+      Login
+    </a>
+
+    <button
+      *ngIf="user$ | async"
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+    >
+      <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+      Logout
+    </button>
+  </div>
+</aside>

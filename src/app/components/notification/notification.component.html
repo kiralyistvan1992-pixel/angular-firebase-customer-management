@@ -1,0 +1,37 @@
+<div class="notification-container" aria-live="polite">
+  <div
+    *ngFor="let notification of notifications$ | async"
+    class="notification-card"
+    [ngClass]="notification.type"
+    [attr.role]="notification.type === 'error' ? 'alert' : 'status'"
+  >
+    <div class="notification-content">
+      <div class="notification-icon">
+        <i
+          class="bi"
+          [ngClass]="getIcon(notification.type)"
+          aria-hidden="true"
+        ></i>
+      </div>
+
+      <div class="notification-text">
+        <h3>{{ notification.title }}</h3>
+
+        <p *ngIf="notification.message">
+          {{ notification.message }}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close notification"
+        (click)="closeNotification(notification.id)"
+      >
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="notification-indicator"></div>
+  </div>
+</div>

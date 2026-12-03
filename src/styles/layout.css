@@ -1,0 +1,55 @@
+.dashboard,
+.customers-page,
+.customer-form-page {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.customer-form-page {
+  max-width: 1200px;
+}
+
+.page-header,
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--primary-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.page-header h1,
+.dashboard-header h1 {
+  margin: 4px 0 8px;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.page-header p,
+.dashboard-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .page-header h1,
+  .dashboard-header h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header .primary-button,
+  .page-header .secondary-button,
+  .dashboard-header .primary-button {
+    width: 100%;
+  }
+}

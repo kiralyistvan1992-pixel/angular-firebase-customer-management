@@ -1,0 +1,157 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-logo">
+        <i class="bi bi-layers" aria-hidden="true"></i>
+      </div>
+
+      <h1>CustomerHub</h1>
+      <p>Customer Management System</p>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="login-header">
+      <h2>Welcome back</h2>
+      <p>Sign in to your workspace.</p>
+    </div>
+
+    <form
+      (ngSubmit)="loginForm.valid && login()"
+      #loginForm="ngForm"
+      class="login-form"
+    >
+      <div class="field-group">
+        <label for="email">Email address</label>
+
+        <div
+          class="input-wrapper"
+          [class.invalid]="
+            emailField.invalid && (emailField.dirty || emailField.touched)
+          "
+        >
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="username"
+            [(ngModel)]="email"
+            #emailField="ngModel"
+            [disabled]="isLoading"
+            required
+            email
+          />
+        </div>
+
+        <small
+          *ngIf="
+            (emailField.dirty || emailField.touched) &&
+            emailField.hasError('required')
+          "
+          class="validation-error"
+        >
+          Email address is required.
+        </small>
+
+        <small
+          *ngIf="
+            (emailField.dirty || emailField.touched) &&
+            emailField.hasError('email')
+          "
+          class="validation-error"
+        >
+          Please enter a valid email address.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+
+        <div
+          class="input-wrapper"
+          [class.invalid]="
+            passwordField.invalid &&
+            (passwordField.dirty || passwordField.touched)
+          "
+        >
+          <i class="bi bi-lock" aria-hidden="true"></i>
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            [(ngModel)]="password"
+            #passwordField="ngModel"
+            [disabled]="isLoading"
+            required
+          />
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="togglePassword()"
+            [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            [attr.title]="showPassword ? 'Hide password' : 'Show password'"
+          >
+            <i
+              class="bi"
+              [class.bi-eye]="!showPassword"
+              [class.bi-eye-slash]="showPassword"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
+
+        <small
+          *ngIf="
+            (passwordField.dirty || passwordField.touched) &&
+            passwordField.hasError('required')
+          "
+          class="validation-error"
+        >
+          Password is required.
+        </small>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message" role="alert">
+        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loginForm.invalid || isLoading"
+      >
+        <span
+          *ngIf="isLoading"
+          class="spinner-border spinner-border-sm"
+          aria-hidden="true"
+        ></span>
+
+        <i
+          *ngIf="!isLoading"
+          class="bi bi-box-arrow-in-right"
+          aria-hidden="true"
+        ></i>
+
+        {{ isLoading ? "Signing in..." : "Sign in" }}
+      </button>
+    </form>
+
+    <div class="section-divider"></div>
+
+    <div class="login-security">
+      <i class="bi bi-shield-check" aria-hidden="true"></i>
+      <span>Powered by Firebase Authentication</span>
+    </div>
+  </div>
+
+  <p class="login-caption">CustomerHub · Customer Management System</p>
+</section>

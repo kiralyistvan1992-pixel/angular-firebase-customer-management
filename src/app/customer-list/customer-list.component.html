@@ -1,0 +1,258 @@
+<section class="customers-page">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+      <h1>Customers</h1>
+      <p>Manage and organize your customer base.</p>
+    </div>
+
+    <a routerLink="/customer-form" class="primary-button">
+      <i class="bi bi-person-plus" aria-hidden="true"></i>
+      New Customer
+    </a>
+  </div>
+
+  <ng-container *ngIf="viewModel$ | async as vm; else loading">
+    <div class="customers-card">
+      <div class="card-header">
+        <div>
+          <h2>All customers</h2>
+          <p>{{ vm.totalCustomers }} registered customers</p>
+        </div>
+      </div>
+
+      <div class="table-toolbar">
+        <div class="search-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            #searchInput
+            type="search"
+            placeholder="Search customers..."
+            aria-label="Search customers"
+            (input)="onSearch(searchInput.value)"
+          />
+        </div>
+
+        <div
+          class="custom-filter"
+          (keydown.escape)="closeFilter()"
+          (focusout)="
+            !$any($event.currentTarget).contains($event.relatedTarget) &&
+              closeFilter()
+          "
+        >
+          <button
+            type="button"
+            class="filter-trigger"
+            [class.filter-open]="isFilterOpen"
+            [attr.aria-expanded]="isFilterOpen"
+            aria-controls="customer-filter-options"
+            (click)="toggleFilter()"
+          >
+            <i class="bi bi-funnel" aria-hidden="true"></i>
+
+            <span>{{ selectedFilterLabel }}</span>
+
+            <i
+              class="bi filter-arrow"
+              [ngClass]="isFilterOpen ? 'bi-chevron-up' : 'bi-chevron-down'"
+              aria-hidden="true"
+            ></i>
+          </button>
+
+          <div
+            *ngIf="isFilterOpen"
+            id="customer-filter-options"
+            class="filter-dropdown"
+          >
+            <button
+              *ngFor="let option of filterOptions"
+              type="button"
+              class="filter-option"
+              [class.selected]="selectedFilter === option.value"
+              [attr.aria-pressed]="selectedFilter === option.value"
+              (click)="selectFilter(option.value)"
+            >
+              <i [ngClass]="option.icon" aria-hidden="true"></i>
+
+              <span>{{ option.label }}</span>
+
+              <i
+                *ngIf="selectedFilter === option.value"
+                class="bi bi-check-lg filter-check"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="customer-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer</th>
+              <th>Gender</th>
+              <th>Type</th>
+              <th>Newsletter</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let customer of vm.customers; let i = index">
+              <td class="row-number">{{ vm.start + i }}</td>
+
+              <td>
+                <div class="customer-info">
+                  <div
+                    class="customer-avatar"
+                    [class.vip-avatar]="customer.isVIP"
+                    aria-hidden="true"
+                  >
+                    {{ getInitials(customer) }}
+                  </div>
+
+                  <div class="customer-details">
+                    <span class="customer-name">
+                      {{ customer.firstName }} {{ customer.lastName }}
+                    </span>
+
+                    <span class="customer-email">
+                      {{ customer.email }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <td>{{ customer.gender }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class.vip-badge]="customer.isVIP"
+                  [class.regular-badge]="!customer.isVIP"
+                >
+                  <i
+                    *ngIf="customer.isVIP"
+                    class="bi bi-star-fill"
+                    aria-hidden="true"
+                  ></i>
+
+                  {{ customer.isVIP ? "VIP" : "Regular" }}
+                </span>
+              </td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class.subscribed-badge]="customer.newsletter"
+                  [class.unsubscribed-badge]="!customer.newsletter"
+                >
+                  <i
+                    class="bi"
+                    [class.bi-check-circle]="customer.newsletter"
+                    [class.bi-dash-circle]="!customer.newsletter"
+                    aria-hidden="true"
+                  ></i>
+
+                  {{ customer.newsletter ? "Subscribed" : "Not subscribed" }}
+                </span>
+              </td>
+
+              <td>
+                <div class="action-buttons">
+                  <button
+                    type="button"
+                    class="action-button edit-button"
+                    title="Edit customer"
+                    aria-label="Edit customer"
+                    (click)="editCustomer(customer)"
+                  >
+                    <i class="bi bi-pencil-square"></i>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="action-button delete-button"
+                    title="Delete customer"
+                    aria-label="Delete customer"
+                    (click)="deleteCustomer(customer)"
+                  >
+                    <i class="bi bi-trash3"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+
+            <tr *ngIf="vm.filteredCount === 0">
+              <td colspan="6">
+                <div class="empty-state">
+                  <i class="bi bi-search" aria-hidden="true"></i>
+                  <h3>No customers found</h3>
+                  <p>Try changing your search or filter.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span class="results-info">
+          Showing {{ vm.start }}–{{ vm.end }} of
+          {{ vm.filteredCount }} customers
+        </span>
+
+        <nav
+          *ngIf="vm.totalPages > 1"
+          class="pagination-controls"
+          aria-label="Customer list pagination"
+        >
+          <button
+            type="button"
+            class="page-button"
+            aria-label="Previous page"
+            [disabled]="vm.currentPage === 1"
+            (click)="changePage(vm.currentPage - 1)"
+          >
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <button
+            *ngFor="let page of vm.pages"
+            type="button"
+            class="page-button"
+            [class.active]="page === vm.currentPage"
+            [attr.aria-current]="page === vm.currentPage ? 'page' : null"
+            (click)="changePage(page)"
+          >
+            {{ page }}
+          </button>
+
+          <button
+            type="button"
+            class="page-button"
+            aria-label="Next page"
+            [disabled]="vm.currentPage === vm.totalPages"
+            (click)="changePage(vm.currentPage + 1)"
+          >
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #loading>
+    <div class="customers-card loading-state">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+
+      <p>Loading customers...</p>
+    </div>
+  </ng-template>
+</section>

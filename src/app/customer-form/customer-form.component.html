@@ -1,0 +1,443 @@
+<section class="customer-form-page">
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">CUSTOMER MANAGEMENT</span>
+
+      <h1>{{ isEditMode ? "Edit Customer" : "New Customer" }}</h1>
+
+      <p>
+        {{
+          isEditMode
+            ? "Update the customer's information."
+            : "Create a new customer in your database."
+        }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="secondary-button"
+      routerLink="/customer-list"
+      [disabled]="isSaving"
+    >
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      Back to Customers
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message" role="alert">
+    <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="form-card loading-state">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <p>Loading customer information...</p>
+  </div>
+
+  <form
+    *ngIf="!isLoading"
+    [formGroup]="customerForm"
+    (ngSubmit)="createCustomer()"
+    class="form-card"
+  >
+    <div class="section-header">
+      <div class="section-icon purple">
+        <i
+          class="bi"
+          [class.bi-person-plus]="!isEditMode"
+          [class.bi-person-gear]="isEditMode"
+          aria-hidden="true"
+        ></i>
+      </div>
+
+      <div>
+        <h2>Customer information</h2>
+        <p>Enter the customer's personal details.</p>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label for="firstName">
+          First name <span class="required">*</span>
+        </label>
+
+        <div
+          class="input-wrapper"
+          [class.invalid]="
+            (firstName.dirty || firstName.touched) && firstName.invalid
+          "
+        >
+          <i class="bi bi-person" aria-hidden="true"></i>
+
+          <input
+            type="text"
+            id="firstName"
+            formControlName="firstName"
+            placeholder="Enter first name"
+            minlength="3"
+            maxlength="30"
+            autocomplete="given-name"
+          />
+        </div>
+
+        <small
+          *ngIf="
+            (firstName.dirty || firstName.touched) &&
+            firstName.hasError('required')
+          "
+          class="validation-error"
+        >
+          First name is required.
+        </small>
+
+        <small
+          *ngIf="
+            (firstName.dirty || firstName.touched) &&
+            !firstName.hasError('required') &&
+            (firstName.hasError('invalidName') ||
+              firstName.hasError('minlength') ||
+              firstName.hasError('maxlength'))
+          "
+          class="validation-error"
+        >
+          First name must contain 3–30 characters, start and end with a letter,
+          and must not contain numbers.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label for="lastName">
+          Last name <span class="required">*</span>
+        </label>
+
+        <div
+          class="input-wrapper"
+          [class.invalid]="
+            (lastName.dirty || lastName.touched) && lastName.invalid
+          "
+        >
+          <i class="bi bi-person" aria-hidden="true"></i>
+
+          <input
+            type="text"
+            id="lastName"
+            formControlName="lastName"
+            placeholder="Enter last name"
+            minlength="3"
+            maxlength="30"
+            autocomplete="family-name"
+          />
+        </div>
+
+        <small
+          *ngIf="
+            (lastName.dirty || lastName.touched) &&
+            lastName.hasError('required')
+          "
+          class="validation-error"
+        >
+          Last name is required.
+        </small>
+
+        <small
+          *ngIf="
+            (lastName.dirty || lastName.touched) &&
+            !lastName.hasError('required') &&
+            (lastName.hasError('invalidName') ||
+              lastName.hasError('minlength') ||
+              lastName.hasError('maxlength'))
+          "
+          class="validation-error"
+        >
+          Last name must contain 3–30 characters, start and end with a letter,
+          and must not contain numbers.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label for="email">
+          Email address <span class="required">*</span>
+        </label>
+
+        <div
+          class="input-wrapper"
+          [class.invalid]="(email.dirty || email.touched) && email.invalid"
+        >
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="name@example.com"
+            maxlength="254"
+            autocomplete="email"
+          />
+        </div>
+
+        <small
+          *ngIf="(email.dirty || email.touched) && email.hasError('required')"
+          class="validation-error"
+        >
+          Email address is required.
+        </small>
+
+        <small
+          *ngIf="
+            (email.dirty || email.touched) &&
+            email.hasError('email') &&
+            !email.hasError('maxlength')
+          "
+          class="validation-error"
+        >
+          Please enter a valid email address.
+        </small>
+
+        <small
+          *ngIf="(email.dirty || email.touched) && email.hasError('maxlength')"
+          class="validation-error"
+        >
+          Email address cannot exceed 254 characters.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label for="gender"> Gender <span class="required">*</span> </label>
+
+        <div
+          #genderDropdown
+          class="custom-gender"
+          [class.open]="isGenderOpen"
+          [class.invalid]="(gender.dirty || gender.touched) && gender.invalid"
+          (keydown.escape)="closeGender(); genderButton.focus()"
+          (focusout)="
+            !genderDropdown.contains($any($event.relatedTarget)) &&
+              closeGender()
+          "
+        >
+          <button
+            #genderButton
+            type="button"
+            id="gender"
+            class="gender-trigger"
+            [class.placeholder]="!gender.value"
+            [disabled]="gender.disabled || isSaving"
+            [attr.aria-expanded]="isGenderOpen"
+            [attr.aria-controls]="isGenderOpen ? 'gender-options' : null"
+            [attr.aria-invalid]="
+              (gender.dirty || gender.touched) && gender.invalid
+            "
+            (click)="toggleGender()"
+          >
+            <i class="bi bi-people" aria-hidden="true"></i>
+
+            <span>{{ gender.value || "Select gender" }}</span>
+
+            <i
+              class="bi gender-chevron"
+              [class.bi-chevron-down]="!isGenderOpen"
+              [class.bi-chevron-up]="isGenderOpen"
+              aria-hidden="true"
+            ></i>
+          </button>
+
+          <div
+            *ngIf="isGenderOpen"
+            id="gender-options"
+            class="gender-menu"
+            role="group"
+            aria-label="Gender options"
+          >
+            <button
+              *ngFor="let option of genderOptions"
+              type="button"
+              class="gender-option"
+              [class.selected]="gender.value === option.value"
+              [attr.aria-pressed]="gender.value === option.value"
+              (click)="selectGender(option.value); genderButton.focus()"
+            >
+              <i class="bi" [ngClass]="option.icon" aria-hidden="true"></i>
+
+              <span>{{ option.value }}</span>
+
+              <i
+                *ngIf="gender.value === option.value"
+                class="bi bi-check-lg"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+
+        <small
+          *ngIf="(gender.dirty || gender.touched) && gender.invalid"
+          class="validation-error"
+        >
+          Please select a gender.
+        </small>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section-header">
+      <div class="section-icon blue">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+      </div>
+
+      <div>
+        <h2>Customer preferences</h2>
+        <p>Manage subscription and membership settings.</p>
+      </div>
+    </div>
+
+    <div class="preferences">
+      <label class="preference-card" for="newsletter">
+        <div class="preference-icon blue">
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+        </div>
+
+        <div class="preference-details">
+          <span class="preference-title"> Newsletter subscription </span>
+
+          <span class="preference-description">
+            Receive news, updates and special offers.
+          </span>
+        </div>
+
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="newsletter"
+            formControlName="newsletter"
+            role="switch"
+          />
+
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+
+      <label class="preference-card" for="isVIP">
+        <div class="preference-icon gold">
+          <i class="bi bi-star" aria-hidden="true"></i>
+        </div>
+
+        <div class="preference-details">
+          <span class="preference-title"> VIP customer </span>
+
+          <span class="preference-description">
+            Assign premium customer status.
+          </span>
+        </div>
+
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="isVIP"
+            formControlName="isVIP"
+            role="switch"
+          />
+
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="form-footer">
+      <span class="required-info">
+        <span class="required">*</span> Required fields
+      </span>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          routerLink="/customer-list"
+          [disabled]="isSaving"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+          [disabled]="
+            customerForm.invalid ||
+            customerForm.disabled ||
+            isLoading ||
+            isSaving ||
+            showSuccessDialog
+          "
+        >
+          <span
+            *ngIf="isSaving"
+            class="spinner-border spinner-border-sm"
+            aria-hidden="true"
+          ></span>
+
+          <i *ngIf="!isSaving" class="bi bi-check-lg" aria-hidden="true"></i>
+
+          {{
+            isSaving
+              ? "Saving..."
+              : isEditMode
+                ? "Update Customer"
+                : "Save Customer"
+          }}
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<dialog
+  *ngIf="showSuccessDialog"
+  open
+  class="success-dialog"
+  aria-labelledby="success-title"
+  aria-describedby="success-message"
+>
+  <div class="success-icon">
+    <i class="bi bi-check-lg" aria-hidden="true"></i>
+  </div>
+
+  <h2 id="success-title">
+    {{ successTitle }}
+  </h2>
+
+  <p id="success-message">
+    {{ successMessage }}
+  </p>
+
+  <div class="success-actions">
+    <button
+      *ngIf="!isEditMode"
+      type="button"
+      class="secondary-button"
+      (click)="addAnotherCustomer()"
+    >
+      <i class="bi bi-person-plus" aria-hidden="true"></i>
+      Add another customer
+    </button>
+
+    <button type="button" class="primary-button" (click)="viewCustomers()">
+      <i class="bi bi-people" aria-hidden="true"></i>
+      View customers
+    </button>
+  </div>
+</dialog>
+
+<div
+  *ngIf="showSuccessDialog"
+  class="success-backdrop"
+  aria-hidden="true"
+></div>

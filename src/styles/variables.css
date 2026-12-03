@@ -1,0 +1,21 @@
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+
+  --sidebar-color: #111e35;
+  --sidebar-hover: #33466a;
+
+  --background-color: #f1f5f9;
+  --card-color: #ffffff;
+
+  --text-color: #172033;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+
+  --success-color: #16a34a;
+  --danger-color: #dc2626;
+  --warning-color: #eab308;
+
+  --border-radius: 12px;
+  --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}

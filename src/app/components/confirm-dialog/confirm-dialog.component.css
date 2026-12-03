@@ -1,0 +1,71 @@
+.dialog-trigger {
+  display: none;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.close-button:hover {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.cancel-button,
+.confirm-button {
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cancel-button {
+  border: 1px solid var(--border-color);
+  background-color: white;
+  color: var(--text-color);
+}
+
+.cancel-button:hover {
+  background-color: var(--background-color);
+}
+
+.confirm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--danger-color);
+  background-color: var(--danger-color);
+  color: white;
+}
+
+.confirm-button:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}

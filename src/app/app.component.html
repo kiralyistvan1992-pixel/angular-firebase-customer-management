@@ -1,0 +1,15 @@
+<div class="app-layout">
+  <app-header *ngIf="user$ | async"></app-header>
+
+  <div class="app-content">
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<app-notification></app-notification>
+
+<app-confirm-dialog></app-confirm-dialog>

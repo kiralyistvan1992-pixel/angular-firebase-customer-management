@@ -1,0 +1,103 @@
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field-group label {
+  color: var(--text-color);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--danger-color);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: white;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.login-form .input-wrapper {
+  min-height: 50px;
+}
+
+.input-wrapper > i {
+  color: var(--text-muted);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.login-form .input-wrapper input {
+  padding: 0;
+}
+
+.input-wrapper input::placeholder {
+  color: #94a3b8;
+}
+
+.input-wrapper select {
+  cursor: pointer;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.input-wrapper:focus-within > i {
+  color: var(--primary-color);
+}
+
+.input-wrapper.invalid {
+  border-color: var(--danger-color);
+  background-color: #fffafa;
+}
+
+.input-wrapper.invalid:focus-within {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.input-wrapper:has(input:disabled),
+.input-wrapper:has(select:disabled) {
+  background-color: var(--background-color);
+  opacity: 0.7;
+}
+
+.validation-error {
+  color: var(--danger-color);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.section-divider {
+  height: 1px;
+  margin: 28px 0;
+  background-color: var(--border-color);
+}
+
+.login-card .section-divider {
+  margin: 26px 0;
+}

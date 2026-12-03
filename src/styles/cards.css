@@ -1,0 +1,40 @@
+.form-card,
+.stat-card,
+.dashboard-card,
+.customers-card {
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+}
+
+.section-icon,
+.preference-icon,
+.stat-icon,
+.notification-icon,
+.dialog-icon,
+.success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.purple {
+  background-color: #e0e7ff;
+  color: var(--primary-color);
+}
+
+.blue {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.gold {
+  background-color: #fef3c7;
+  color: #a16207;
+}
+
+.green {
+  background-color: #ccfbf1;
+  color: #0d9488;
+}
